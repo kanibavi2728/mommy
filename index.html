@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mom Montessori | Daycare & Playschool | Founder Malarkodi & Co-Founder Mohanakrishnan</title>
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins for modern, friendly look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fef9e8;  /* warm, soft cream background */
+            color: #2d3e2b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* wooden / nature inspired palette */
+        :root {
+            --wood-dark: #8b5a2b;
+            --wood-light: #c08a4b;
+            --leaf: #6b8c42;
+            --soft-sand: #f3e1be;
+            --warm-sun: #f9b23f;
+            --earth: #5d3a1a;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / navbar */
+        header {
+            background: #fff9ef;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+            border-bottom: 3px solid var(--wood-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--wood-dark);
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--leaf);
+            display: block;
+            line-height: 1.3;
+        }
+        .founder-tag {
+            font-size: 0.7rem;
+            background: #fbe6b0;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 30px;
+            margin-top: 4px;
+            color: #5d3a1a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4a3b28;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: var(--wood-dark);
+            border-bottom: 2px solid var(--warm-sun);
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(120deg, #f7ebcf, #fff2e0);
+            padding: 50px 0 60px;
+            border-bottom: 1px solid #e9dbbc;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h2 {
+            font-size: 2.7rem;
+            color: var(--earth);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            color: #5c4a2e;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--wood-dark);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .btn:hover {
+            background: #a76f3a;
+            transform: translateY(-2px);
+        }
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-img i {
+            font-size: 180px;
+            color: var(--wood-light);
+            filter: drop-shadow(8px 8px 12px rgba(0,0,0,0.1));
+        }
+        @media (max-width: 800px) {
+            .hero-text h2 { font-size: 2rem; }
+            .hero-img i { font-size: 130px; }
+        }
+
+        /* section general */
+        section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--earth);
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--warm-sun);
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 18px;
+            text-align: center;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border-bottom: 5px solid var(--wood-light);
+        }
+        .card i {
+            font-size: 48px;
+            color: var(--wood-dark);
+            margin-bottom: 18px;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #3e2a1f;
+        }
+        .card p {
+            color: #5f5b4b;
+        }
+
+        /* Grades & daycare special */
+        .grades-badge {
+            background: #fff4e4;
+            border-radius: 40px;
+            padding: 12px 24px;
+            display: inline-block;
+            margin: 5px;
+            font-weight: 500;
+        }
+        .flex-grades {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .info-box {
+            background: #fef5e9;
+            border-radius: 32px;
+            padding: 28px;
+            margin-top: 28px;
+            border-left: 8px solid var(--wood-dark);
+        }
+        .two-col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+        .two-col > div {
+            flex: 1;
+            min-width: 240px;
+        }
+        .wood-toys {
+            background: #e7dbbc;
+            border-radius: 32px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        /* eca activities list with icons */
+        .activities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .activity-item {
+            background: white;
+            padding: 12px 12px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #f0e1ca;
+        }
+        .activity-item i {
+            font-size: 26px;
+            width: 36px;
+            color: var(--wood-dark);
+        }
+
+        /* testimonial / training highlight */
+        .training-card {
+            background: #faf0e0;
+            border-radius: 36px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* founder section special */
+        .founder-spotlight {
+            background: linear-gradient(145deg, #fcf2e2, #faeedb);
+            border-radius: 48px;
+            padding: 36px 28px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eedbba;
+        }
+        .founder-card {
+            background: white;
+            border-radius: 40px;
+            padding: 24px 28px;
+            text-align: center;
+            flex: 1;
+            min-width: 220px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .founder-card:hover {
+            transform: translateY(-5px);
+        }
+        .founder-card i {
+            font-size: 52px;
+            color: var(--wood-dark);
+            background: #f9e6cf;
+            padding: 16px;
+            border-radius: 100px;
+        }
+        .founder-card h3 {
+            font-size: 1.9rem;
+            margin: 15px 0 5px;
+            color: #4b2f14;
+        }
+        .founder-card p {
+            font-size: 1rem;
+            color: #6e5a3e;
+            font-weight: 500;
+        }
+        .quote {
+            font-style: italic;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #8b6946;
+        }
+
+        footer {
+            background: #2c3a1f;
+            color: #ddd;
+            text-align: center;
+            padding: 28px 0;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #ffdd99;
+        }
+
+        /* buttons / responsive */
+        @media (max-width: 680px) {
+            .navbar { flex-direction: column; gap: 12px; }
+            .nav-links { justify-content: center; gap: 18px; }
+            .section-title { font-size: 1.7rem; }
+            .founder-card h3 { font-size: 1.5rem; }
+        }
+        .daycare-highlight {
+            background: #fffaef;
+            border-radius: 28px;
+            padding: 20px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .daycare-feature {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 24px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .wooden-highlight {
+            background: #d9cb9b;
+            color: #2d3e1f;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge-montessori {
+            background: var(--leaf);
+            color: white;
+            border-radius: 40px;
+            padding: 6px 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .instructor-note {
+            font-style: italic;
+            margin-top: 16px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>🌿 Mom Montessori</h1>
+                <span>Daycare & Playschool · Since 2015</span>
+                <div class="founder-tag"><i class="fas fa-heart"></i> Founded by Malarkodi & Mohanakrishnan</div>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#programs">Programs & Grades</a>
+                <a href="#activities">ECA Activities</a>
+                <a href="#training">Montessori Training</a>
+                <a href="#founders">Our Founders</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h2>Where little hands explore,<br> hearts blossom 🌸</h2>
+                <p>🍎 Montessori method | 🧸 Wooden toys | 🌟 24hr daycare with AC & TV | Ages up to 14</p>
+                <a href="#programs" class="btn">Discover our world <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-img">
+                <i class="fas fa-tree"></i>
+                <!-- using tree icon as symbol of nature & wooden philosophy -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Grades & Daycare Special (Pre-KG, JKG, SKG, Grade 1 + 24h daycare) -->
+    <section id="programs">
+        <div class="container">
+            <h2 class="section-title">Our Learning Pathways</h2>
+            <div class="flex-grades">
+                <span class="grades-badge"><i class="fas fa-child"></i> Pre-KG (2.5–3.5 yrs)</span>
+                <span class="grades-badge"><i class="fas fa-smile"></i> JKG (3.5–4.5 yrs)</span>
+                <span class="grades-badge"><i class="fas fa-star"></i> SKG (4.5–5.5 yrs)</span>
+                <span class="grades-badge"><i class="fas fa-book-open"></i> Grade 1 (6+ yrs)</span>
+            </div>
+            <div class="info-box">
+                <div class="two-col">
+                    <div>
+                        <h3><i class="fas fa-clock"></i> 24 Hours Daycare <span class="wooden-highlight">AC + TV</span></h3>
+                        <p>⭐ Safe & nurturing care for children up to age 14. Fully air-conditioned, TV for educational content, cozy rest corners. Open day & night for working parents. All Montessori-trained staff.</p>
+                        <div class="daycare-highlight">
+                            <span class="daycare-feature"><i class="fas fa-wind"></i> AC Classrooms</span>
+                            <span class="daycare-feature"><i class="fas fa-tv"></i> Smart TV Time</span>
+                            <span class="daycare-feature"><i class="fas fa-bed"></i> Nap Zones</span>
+                            <span class="daycare-feature"><i class="fas fa-shield-alt"></i> 24/7 Care</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3><i class="fas fa-leaf"></i> Montessori Philosophy</h3>
+                        <p>Authentic Montessori environment with self-directed learning, hands-on activities, and <strong>only Montessori teachers</strong>. Every classroom is equipped with beautiful wooden toys — puzzles, stacking blocks, sensorial materials — to spark creativity.</p>
+                        <p><span class="badge-montessori">🎓 100% Montessori Certified Guides</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECA Activities (enriched) -->
+    <section id="activities" style="background: #fff7ee;">
+        <div class="container">
+            <h2 class="section-title">Extra Curricular Activities (ECA)</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Exploring diverse talents — from abacus to gardening, and even beach setup in summer! </p>
+            <div class="activities-list">
+                <div class="activity-item"><i class="fas fa-calculator"></i> Abacus & Mental Math</div>
+                <div class="activity-item"><i class="fas fa-language"></i> Hindi (Conversation & Rhymes)</div>
+                <div class="activity-item"><i class="fas fa-book"></i> Phonics & Early Reading</div>
+                <div class="activity-item"><i class="fas fa-drumstick-bite"></i> Zumba Dance (Fun Fitness)</div>
+                <div class="activity-item"><i class="fas fa-music"></i> Music & Rhythm</div>
+                <div class="activity-item"><i class="fas fa-seedling"></i> Gardening – Plant & Grow</div>
+                <div class="activity-item"><i class="fas fa-umbrella-beach"></i> Beach Setup at Summer Time</div>
+                <div class="activity-item"><i class="fas fa-hands-wash"></i> Cloth Washing Activities (Life Skills)</div>
+            </div>
+            <div class="wood-toys" style="margin-top: 48px;">
+                <i class="fas fa-cubes" style="font-size: 42px;"></i>
+                <h3>🧸 Learning through Wooden Toys</h3>
+                <p>We believe in timeless, eco-friendly play. Our classrooms feature high-quality wooden toys — from blocks to puzzles, sorting sets and pretend-play kitchens — promoting fine motor skills and imagination. No plastic, only natural warmth.</p>
+                <div style="margin-top: 18px;">
+                    <span class="wooden-highlight">✦ Montessori materials ✦</span>
+                    <span class="wooden-highlight">✦ Handcrafted toys ✦</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Montessori Teacher Training & Staff -->
+    <section id="training">
+        <div class="container">
+            <div class="training-card">
+                <i class="fas fa-chalkboard-user" style="font-size: 48px; color: #8b5a2b;"></i>
+                <h2 style="margin-top: 12px;">Montessori Teacher Training Available</h2>
+                <p style="max-width: 700px; margin: 16px auto;">⭐ Become a certified Montessori educator! At Mom Montessori, we offer professional Montessori teacher training programs for aspiring teachers. Learn authentic methods, child psychology, and hands-on material usage. Our training blends theory & practice with guidance from senior Montessori mentors.</p>
+                <div class="instructor-note"><i class="fas fa-users"></i> Only Montessori trained teachers lead our classrooms — nurturing respect, independence, and joy.</div>
+                <a href="#" style="margin-top: 24px; display: inline-block;" class="btn">📞 Enquire about training</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder & Co-Founder Spotlight Section -->
+    <section id="founders">
+        <div class="container">
+            <h2 class="section-title">The Heart Behind Mom Montessori</h2>
+            <div class="founder-spotlight">
+                <div class="founder-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Malarkodi</h3>
+                    <p>Founder & Director</p>
+                    <div class="quote">"Every child is born a natural learner. With wooden toys, respect, and Montessori love, we nurture their inner spark."</div>
+                </div>
+                <div class="founder-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Mohanakrishnan</h3>
+                    <p>Co-Founder & Mentor</p>
+                    <div class="quote">"Creating a home away from home — where education meets compassion, and 24hr daycare feels like family."</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 28px;">
+                <p style="background: #f5e7cf; display: inline-block; padding: 8px 28px; border-radius: 60px;"><i class="fas fa-crown"></i> Founded by <strong>Malarkodi & Mohanakrishnan</strong> — their vision: authentic Montessori, wooden toys & round-the-clock care for every little star.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional highlights: wooden toys & Montessori teachers exclusive -->
+    <section style="background: #eef3e3; padding: 50px 0;">
+        <div class="container">
+            <div class="two-col" style="align-items: center;">
+                <div>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238b5a2b' width='80px' height='80px'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E" alt="montessori symbol" style="width: 70px; opacity: 0.8;">
+                    <h3>✨ Exclusive Montessori Ecosystem</h3>
+                    <p>Our entire faculty consists of dedicated Montessori teachers. Every activity, from sensorial exercises to practical life skills (cloth washing, gardening) follows the Montessori principle of “help me to do it myself”.</p>
+                </div>
+                <div>
+                    <i class="fas fa-tree" style="font-size: 70px; color: var(--leaf);"></i>
+                    <h3>Wooden Wonderland</h3>
+                    <p>Hundreds of handcrafted wooden toys: rainbow stackers, shape sorters, counting rods, and pretend tools. Our environment feels like a natural home away from home.</p>
+                </div>
+                <div>
+                    <i class="fas fa-sun" style="font-size: 70px; color: #f3b33d;"></i>
+                    <h3>Summer Special: Beach Setup</h3>
+                    <p>During summer, we bring the beach to our yard! Sand play, mini pools, beach umbrellas – a joyful splash of seaside fun, right in school premises.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Info -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Visit Our Loving Space</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center;">
+                <div class="card" style="width: 300px; background: #fff7ed;">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Address</h3>
+                    <p>Mom Montessori Daycare & Playschool<br>Green Valley Road, Near Central Park<br>City : Montessori Lane, Pin 560001</p>
+                </div>
+                <div class="card" style="width: 300px;">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Call / Whatsapp</h3>
+                    <p>+91 98765 43210<br>+91 98765 01234</p>
+                </div>
+                <div class="card" style="width: 300px;">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email & Hours</h3>
+                    <p>hello@mommomontessori.com<br>24/7 daycare available. <br>School hours: 8:30 AM - 7 PM (Daycare 24h)</p>
+                </div>
+            </div>
+            <div style="margin-top: 40px; background: #fbf1e2; border-radius: 48px; padding: 28px; text-align: center;">
+                <p><i class="fas fa-certificate"></i> <strong>Why Mom Montessori?</strong>  Only Montessori teachers | Authentic wooden toys | 24hr AC Daycare upto age 14 | Life skills & summer beach setup | Training for educators | Grades Pre-KG to Grade 1</p>
+                <p style="margin-top: 12px;"><i class="fas fa-heart" style="color:#c97e5a;"></i> Founded by <strong>Malarkodi</strong> & <strong>Mohanakrishnan</strong> – dedicated to Montessori excellence.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>🌱 Mom Montessori Daycare & Playschool — nurturing curiosity with love & wooden toys 🌱</p>
+        <p style="margin-top: 8px;">© 2025 | Founded by Malarkodi & Co-Founder Mohanakrishnan | Montessori Teacher Training Available | 24hr Daycare with AC & TV | ECA: Abacus, Hindi, Phonics, Zumba, Music, Gardening, Beach Summer, Cloth Washing</p>
+        <p><a href="#" style="color:#ffefc0;">↑ Back to top</a></p>
+    </div>
+</footer>
+
+<!-- simple JS: interactive highlight and alert for training button and founder dynamic message -->
+<script>
+    (function() {
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                } else if (targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Simple contact/training button interactive message (just education purpose)
+        const trainingBtn = document.querySelector('.training-card .btn');
+        if (trainingBtn) {
+            trainingBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("📞 Thanks for your interest in Montessori Teacher Training! Please call +91 98765 43210 or email hello@mommomontessori.com for upcoming batches.");
+            });
+        }
+
+        // Add extra summer beach note on hero
+        const heroTextPara = document.querySelector('.hero-text p');
+        if (heroTextPara && !document.querySelector('.dynamic-summer')) {
+            const summerNote = document.createElement('span');
+            summerNote.style.display = 'inline-block';
+            summerNote.style.marginTop = '12px';
+            summerNote.style.fontSize = '0.9rem';
+            summerNote.style.background = '#f9e0a8';
+            summerNote.style.padding = '6px 14px';
+            summerNote.style.borderRadius = '30px';
+            summerNote.innerHTML = '🏖️ Summer special: Beach setup & water fun!';
+            summerNote.classList.add('dynamic-summer');
+            heroTextPara.parentNode.insertBefore(summerNote, heroTextPara.nextSibling);
+        }
+
+        // extra interactive founder greeting (just a nice touch)
+        const founderCards = document.querySelectorAll('.founder-card');
+        founderCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const name = card.querySelector('h3')?.innerText;
+                if(name === 'Malarkodi')
+                    alert("🌸 'Malarkodi believes every child deserves a warm, Montessori-inspired beginning.'");
+                else if(name === 'Mohanakrishnan')
+                    alert("🌿 'Mohanakrishnan ensures our daycare is a safe, happy 24/7 home for kids.'");
+            });
+        });
+    })();
+</script>
+</body>
+</html>
